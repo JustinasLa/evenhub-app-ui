@@ -19,7 +19,9 @@ official assets.
 ### 1. Reuse before drawing
 
 Paths in this skill are relative to this skill's directory, not the user's
-project. Search `<skill-dir>/../evenhub-app-ui/references/iconography.md` and
+project; `<skill-dir>` is usually `~/.claude/skills/evenhub-pixel-icons` or
+`~/.codex/skills/evenhub-pixel-icons`. Search
+`<skill-dir>/../evenhub-app-ui/references/iconography.md` and
 `<skill-dir>/../evenhub-app-ui/assets/icons/` by name, alias, and related
 concept. Use an existing icon verbatim when its metaphor is close enough.
 
@@ -37,7 +39,8 @@ Sketch a 16×16 ASCII grid where each cell becomes a 2×2 px block:
 
 - `#` = filled
 - `.` = empty
-- Keep all four outer rows and columns empty for the standard 2 px padding.
+- Keep the outermost row and column on every side empty; that one cell is the
+  2 px padding. Use the rest of the 14×14 area.
 - Use one-cell bars and one-cell stair steps as the default visual rhythm.
 - Keep separate elements at least one cell apart.
 - Prefer balanced optical weight over forced geometric symmetry.
@@ -55,14 +58,15 @@ Save the grid as a file of exactly 16 rows of 16 `#`/`.` characters, with no
 comments, then run the bundled generator:
 
 ```bash
-node "<skill-dir>/scripts/grid2svg.mjs" "icons/custom/Icon Name.grid"   --output "icons/custom/Icon Name.svg"
+node "<skill-dir>/scripts/grid2svg.mjs" "icons/custom/Icon Name.grid" -o "icons/custom/Icon Name.svg"
 ```
 
 Replace `<skill-dir>` with the installed skill's path. The generator validates
 grid dimensions, characters, padding, and empty input, ignores trailing
 whitespace, and creates the output directory. It emits one `<path>`, so the
 icon scales to 24×24 without seams. For a justified edge-to-edge design, pass
-`--allow-edge`.
+`--allow-edge`. The file is 32×32; set `width` and `height` to 24 where it is
+used.
 
 Do not hand-edit generated coordinates. Revise the grid and regenerate so the
 source remains reviewable and every value stays on the 2 px grid.
@@ -101,7 +105,7 @@ generator does not reproduce:
   clipping groups, and `Status Icons/Selected.svg` has a 33×32 artboard. These
   are export artifacts.
 - Some official icons add semantic fills (`#FEF991`, `#FF453A`, `#7B7B7B`).
-  New icons stay single-color unless the user asks for a status accent.
+  New icons stay single-color; the generator emits only `#232323`.
 
 ## Delivery checks
 

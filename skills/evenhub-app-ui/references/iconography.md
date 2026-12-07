@@ -15,19 +15,26 @@ To draw a new icon, use the `evenhub-pixel-icons` skill.
 
 ## Size
 
-Display icons at 24×24, the official size. At 24 px each 2 px unit renders at
-1.5 px, which stays crisp on 2× and 3× screens. For other sizes use 16, 32,
-48, or 64 px, where each unit lands on whole pixels. Never use 20 or 28 px.
-Inline icons next to 13–15 px text may use 16 px.
+Display icons at 24×24, the official size. The SVG files are 32×32, so set
+`width` and `height` to 24 where they are used. At 24 px each 2 px unit renders
+at 1.5 CSS px: whole device pixels on 2× screens, slightly soft on 1× and 3×.
+Use 24 anyway. For other sizes use 16, 32, 48, or 64 px, where each unit lands
+on whole pixels. Never use 20 or 28 px.
 
 The paired toggle assets are 36×24; render them at that native size.
-`Status Icons/Selected.svg` has a 33×32 artboard; keep its aspect ratio.
+`Status Icons/Selected.svg` has a 33×32 artboard; render it at height 24 with
+width auto so it scales like the 32×32 icons.
 
 ## Color
 
 No bundled SVG uses `currentColor`; fills are hard-coded. Geometry stays
 verbatim. To recolor, inline the SVG and replace only `fill="#232323"` with
-`currentColor` or a TC token. Do not change other fills or `<clipPath>` rects.
+`currentColor` or a TC token. Do not change other fills. Never recolor the
+toggle assets.
+
+90 icons wrap their path in a `<clipPath>` that covers the whole 32×32
+artboard. When inlining, drop that wrapper or give its `id` a unique suffix
+per instance. Repeated ids let a hidden copy of an icon clip the visible ones.
 
 These icons carry semantic fills that must stay as exported:
 
@@ -36,7 +43,8 @@ These icons carry semantic fills that must stay as exported:
 | `#FEF991` (yellow) | Case Charging, Display Adj Off, Fav, Glasses Charging, Hint |
 | `#FF453A` (red) | Battery_Dying, Bluetooth Disconnecte |
 | `#7B7B7B` (gray) | Good, Good Pressed, Bad, Bad Pressed |
-| `#E4E4E4` / white | Toggle Off, Toggle On |
+| `#E4E4E4` track, white knob | Toggle Off |
+| `#232323` track, white knob | Toggle On |
 
 ## Bundled SVG inventory (`assets/icons/`)
 
@@ -99,7 +107,7 @@ one for walking directions.
 
 ### State pairs
 
-The source names no pairing, but the geometry matches:
+The source names no pairing; these are the closest matches:
 
 | Control | Off | On |
 |---|---|---|
@@ -108,7 +116,9 @@ The source names no pairing, but the geometry matches:
 | Favorite | `Status Icons/Unfav` | `Status Icons/Fav` |
 | Toggle | `Feature & Function Icons/Toggle Off` | `Feature & Function Icons/Toggle On` |
 
-`Status Icons/Checkbox` is a standalone empty box. `Checkmark` and `Complete`
+`Unselected Box` (square corners, 22 px) and `Selected Box` (notched corners,
+24 px) differ slightly, so the outline shifts when toggled. The other pairs
+share outlines. `Status Icons/Checkbox` is a standalone empty box. `Checkmark` and `Complete`
 mark done states, not form controls.
 
 ### No Unicode glyphs as iconography
@@ -129,4 +139,4 @@ Never use Unicode symbol characters (`→ ← · • ✓ × ⋯ ▸ ➜` etc.) a
 | `⋯` (more) | `Status Icons/More.svg` |
 | `+` (add) | `Edit & Settings Icons/Add.svg` |
 
-Inline icons in text lines: render as `<img>`/icon element at 16px next to 13–15px text, vertically centered, with 4–6px gaps. Plain punctuation inside sentences (commas, parentheses, real ellipsis in prose) stays text — the rule targets symbols doing *icon work*.
+Inline icons in text lines (not specified in the source): render at 16px next to 13–15px text, vertically centered, with 4–6px gaps. Plain punctuation inside sentences (commas, parentheses, real ellipsis in prose) stays text — the rule targets symbols doing *icon work*.

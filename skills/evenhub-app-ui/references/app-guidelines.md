@@ -17,7 +17,7 @@ Naming: `TC` = Text Color, `BC` = Background Color, `SC` = Shaded Color.
 | TC - 1st | #232323 | Majority of primary body text |
 | TC - 2nd | #7B7B7B | Secondary information |
 | TC - Accent | #232323 | Accent text |
-| TC - Red | #FF453A | Warning messages |
+| TC - Red | #FF453A | Warning messages; use for errors, failures, and destructive actions |
 | TC - Green | #4BB956 | Device connection status (e.g. "Connected") |
 
 ### BC (Background Colors)
@@ -128,7 +128,7 @@ The Template page groups the reusable APP components into these families (use th
 
 Recurring component patterns seen in the guidelines:
 
-- Standard button: full-width white (BC-1st) bar with a leading `Guide System/Go.svg` icon and a "Button Text" label, radius 6px. Highlighted variant: BC-Highlight (#232323) fill with TC-Highlight text. Warning variant: TC-Red text on white.
+- Standard button: full-width white (BC-1st) bar with a "Button Text" label, radius 6px. The source sample shows a leading `Guide System/Go.svg` icon; it does not say whether the icon is required. Highlighted variant: BC-Highlight (#232323) fill with TC-Highlight text and icon. Warning variant: TC-Red text and icon on white.
 - List item: leading icon, Title + Subtitle (TC-1st / TC-2nd), trailing chevron; 0px between rows.
 - Device card: thumbnail, "Device name" (TC-1st), "Connected" (TC-Green), info icon.
 - Toast/ongoing action: BC-Accent (#FEF991) card.
@@ -144,4 +144,9 @@ rhythm, and state the choice as an assumption:
 - a disabled state (TC - 2nd text or BC - 4th fill are the closest tokens);
 - the card surface color (BC - 1st on a BC - 3rd page is the common choice);
 - button, list-row, and tab-bar heights, and card vertical padding;
+- tab-bar layout and labels;
 - shadows, borders, and minimum touch-target size.
+
+The source calls both TC - Red text and the BC - Accent toast a "warning".
+Treat red as errors and destructive actions, and yellow as ongoing actions and
+cautionary toasts. That split is an interpretation.

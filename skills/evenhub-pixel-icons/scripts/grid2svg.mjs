@@ -59,7 +59,7 @@ try {
 // Accept one initial UTF-8 BOM, trailing whitespace on each row, and trailing
 // blank lines. Interior blank lines remain invalid.
 const lines = source
-  .replace(/^﻿/, "")
+  .replace(/^\uFEFF/, "")
   .split(/\r?\n/)
   .map((line) => line.trimEnd());
 while (lines.length > 0 && lines[lines.length - 1] === "") {
