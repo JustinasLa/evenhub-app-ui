@@ -133,7 +133,7 @@ Recurring component patterns seen in the guidelines:
 - Device card: thumbnail, "Device name" (TC-1st), "Connected" (TC-Green), info icon.
 - Toast/ongoing action: BC-Accent (#FEF991) card.
 - Header bar: 60px tall, horizontal, space-between, 20px top/bottom padding as documented. That leaves 20px for content, less than a 24px icon, so treat the vertical padding as approximate and center the content.
-- Toggle: use the paired `Toggle On.svg` and `Toggle Off.svg` assets at their native 36×24 size. The off track uses BC-4th (`#E4E4E4`); the on track uses BC-Highlight (`#232323`).
+- Toggle: use the paired `Toggle On.svg` and `Toggle Off.svg` assets at their native 36×24 size. The off track uses BC-4th (`#E4E4E4`); the on track uses BC-Highlight (`#232323`). Place toggles on BC-1st or BC-2nd surfaces; the off track is about 1.1:1 against the BC-3rd page.
 
 ## Not specified in the source
 

@@ -16,14 +16,16 @@ To draw a new icon, use the `evenhub-pixel-icons` skill.
 ## Size
 
 Display icons at 24×24, the official size. The SVG files are 32×32, so set
-`width` and `height` to 24 where they are used. At 24 px each 2 px unit renders
-at 1.5 CSS px: whole device pixels on 2× screens, slightly soft on 1× and 3×.
-Use 24 anyway. For other sizes use 16, 32, 48, or 64 px, where each unit lands
-on whole pixels. Never use 20 or 28 px.
+`width` and `height` to 24 where they are used. All but 8 official files put
+edges on odd or fractional coordinates, so at 24 px they render slightly soft
+on 1×, 2×, and 3× screens. That is expected: do not resize, nudge geometry, or
+add rendering attributes to sharpen them. If a size other than 24 is needed,
+use 16, 32, 48, or 64 px; never 20 or 28 px.
 
 The paired toggle assets are 36×24; render them at that native size.
 `Status Icons/Selected.svg` has a 33×32 artboard; render it at height 24 with
-width auto so it scales like the 32×32 icons.
+width auto so it scales like the 32×32 icons, inside a fixed 24 px-wide slot
+with `overflow: visible` so swapping it with `Clickbox` does not shift layout.
 
 ## Color
 
@@ -116,8 +118,8 @@ The source names no pairing; these are the closest matches:
 | Favorite | `Status Icons/Unfav` | `Status Icons/Fav` |
 | Toggle | `Feature & Function Icons/Toggle Off` | `Feature & Function Icons/Toggle On` |
 
-`Unselected Box` (square corners, 22 px) and `Selected Box` (notched corners,
-24 px) differ slightly, so the outline shifts when toggled. The other pairs
+`Unselected Box` (22 px outline) and `Selected Box` (24 px, filled) differ in
+size, so the outline shifts slightly when toggled. The other pairs
 share outlines. `Status Icons/Checkbox` is a standalone empty box. `Checkmark` and `Complete`
 mark done states, not form controls.
 

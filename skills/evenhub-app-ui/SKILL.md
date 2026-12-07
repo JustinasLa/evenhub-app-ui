@@ -58,10 +58,11 @@ the fallback rather than presenting another font as exact.
   and ongoing/warning states; reserve red and green for semantic status.
 - Keep cards at 6 px radius with 60% corner smoothing where the platform
   supports it. Use a 6 px radius fallback where it does not.
-- Display icons at 24×24, the official size. For other sizes, use 16, 32, 48,
-  or 64 px, where each 2 px unit lands on whole pixels; never 20 or 28 px.
+- Display icons at 24×24, the official size; slight softness there is
+  expected. For other sizes, use 16, 32, 48, or 64 px; never 20 or 28 px.
 - Use bundled SVGs verbatim. To recolor, inline the SVG and replace only
-  `#232323`; keep other fills, which carry status meaning.
+  `#232323`; keep other fills, which carry status meaning. Never recolor the
+  toggle assets.
 - For boolean controls, use `Feature & Function Icons/Toggle On.svg` and
   `Toggle Off.svg` at their native 36×24 size, not
   `Edit & Settings Icons/Switch.svg`.
@@ -81,5 +82,6 @@ Before delivery, verify:
 - active, warning, connected, and overlay states remain distinguishable, and
   status color is never the only signal;
 - every icon path exists in `assets/icons/` or is clearly identified as custom;
-- pixel icons remain sharp and recognizable at 24×24;
+- official icons are unmodified and shown at 24×24 (toggles at 36×24), and
+  custom icons are recognizable at 24×24;
 - assumptions, unavailable fonts, and unsupported corner smoothing are stated.
