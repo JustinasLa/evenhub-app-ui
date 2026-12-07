@@ -4,17 +4,20 @@ The Even Hub APP Guideline defines the UIUX design system for experiences on the
 
 ## Color palette (light mode tokens)
 
+The source publishes light-mode tokens only. Any dark-mode palette is derived;
+label it as an assumption.
+
 Naming: `TC` = Text Color, `BC` = Background Color, `SC` = Shaded Color.
 
 ### TC (Text Colors)
 
 | Token | Hex | Usage |
 |---|---|---|
-| TC - Highlight | #FFFFFF | Used on a black background in brightness mode to emphasize important information |
+| TC - Highlight | #FFFFFF | Text on black or BC - Highlight fills, e.g. highlighted buttons |
 | TC - 1st | #232323 | Majority of primary body text |
 | TC - 2nd | #7B7B7B | Secondary information |
 | TC - Accent | #232323 | Accent text |
-| TC - Red | #FF453A | Warning messages; use #FF5454 only when reproducing a source example that visibly uses that value |
+| TC - Red | #FF453A | Warning messages |
 | TC - Green | #4BB956 | Device connection status (e.g. "Connected") |
 
 ### BC (Background Colors)
@@ -35,6 +38,34 @@ Naming: `TC` = Text Color, `BC` = Background Color, `SC` = Shaded Color.
 | SC - 1st | 50% #000000 | Overlay color when a popup appears |
 | SC - 2nd | 8% #232323 | Background color for text input fields (e.g. search field) |
 
+### Tokens as CSS custom properties
+
+```css
+:root {
+  --tc-highlight: #ffffff;
+  --tc-1st: #232323;
+  --tc-2nd: #7b7b7b;
+  --tc-accent: #232323;
+  --tc-red: #ff453a;
+  --tc-green: #4bb956;
+  --bc-highlight: #232323;
+  --bc-1st: #ffffff;
+  --bc-2nd: #f6f6f6;
+  --bc-3rd: #eeeeee;
+  --bc-4th: #e4e4e4;
+  --bc-accent: #fef991;
+  --sc-1st: rgb(0 0 0 / 0.5);
+  --sc-2nd: rgb(35 35 35 / 0.08);
+}
+```
+
+### Contrast
+
+TC - 2nd is about 4.2:1 on white and 3.7:1 on BC - 3rd. TC - Red is about
+3.4:1 and TC - Green about 2.5:1 on white. None of these reach WCAG AA for
+small text. Never rely on red, green, or gray alone for critical information;
+pair the color with an icon or a label.
+
 ## Typography (Companion App) — "Common Rule - English"
 
 Font family: **FK Grotesk Neue** ("FK"). Weights: Regular = 400, Light = 300.
@@ -49,6 +80,14 @@ Font family: **FK Grotesk Neue** ("FK"). Weights: Regular = 400, Light = 300.
 | Normal Body | FK 15 Light | 300 | normal | -0.15px |
 | Normal Subtitle | FK 13 Regular | 400 | normal | -0.13px |
 | Normal Detail | FK 11 Regular | 400 | normal | -0.11px |
+
+Letter-spacing is -3% of the font size for 24 and 20 px (`-0.03em`) and -1%
+for 17 px and below (`-0.01em`). Line-height is `normal` in the source; if a
+numeric value is required, state the one chosen.
+
+FK Grotesk Neue is a commercial font. When it is unavailable, use
+`"FK Grotesk Neue", "Helvetica Neue", Arial, sans-serif` and say so. Weight
+300 may be missing from fallbacks.
 
 ## Layout — margins
 
@@ -89,9 +128,20 @@ The Template page groups the reusable APP components into these families (use th
 
 Recurring component patterns seen in the guidelines:
 
-- Standard button: full-width white (BC-1st) bar, arrow → + "Button Text" label, radius 6px. Highlighted variant: BC-Highlight (#232323) fill with TC-Highlight text. Warning variant: TC-Red text on white.
+- Standard button: full-width white (BC-1st) bar with a leading `Guide System/Go.svg` icon and a "Button Text" label, radius 6px. Highlighted variant: BC-Highlight (#232323) fill with TC-Highlight text. Warning variant: TC-Red text on white.
 - List item: leading icon, Title + Subtitle (TC-1st / TC-2nd), trailing chevron; 0px between rows.
 - Device card: thumbnail, "Device name" (TC-1st), "Connected" (TC-Green), info icon.
 - Toast/ongoing action: BC-Accent (#FEF991) card.
-- Header bar: 60px tall, horizontal, space-between, 20px top/bottom padding.
+- Header bar: 60px tall, horizontal, space-between, 20px top/bottom padding as documented. That leaves 20px for content, less than a 24px icon, so treat the vertical padding as approximate and center the content.
 - Toggle: use the paired `Toggle On.svg` and `Toggle Off.svg` assets at their native 36×24 size. The off track uses BC-4th (`#E4E4E4`); the on track uses BC-Highlight (`#232323`).
+
+## Not specified in the source
+
+The source does not define these. Choose from the documented tokens and
+rhythm, and state the choice as an assumption:
+
+- dark mode;
+- a disabled state (TC - 2nd text or BC - 4th fill are the closest tokens);
+- the card surface color (BC - 1st on a BC - 3rd page is the common choice);
+- button, list-row, and tab-bar heights, and card vertical padding;
+- shadows, borders, and minimum touch-target size.

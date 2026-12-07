@@ -8,8 +8,8 @@ agent stops guessing hex values and inventing icons.
 
 | Skill | Say | What it does |
 |---|---|---|
-| `evenhub-app-ui` | (automatic) | Applies the official color tokens, type scale, layout rhythm, and components to Even Hub phone-app work, and picks icons from the 193 bundled official SVGs. |
-| `evenhub-pixel-icons` | (automatic) | Draws a new icon in the official pixel style when the bundled set has none that fits. |
+| `evenhub-app-ui` | "design an Even Hub settings screen" | Applies the official color tokens, type scale, layout rhythm, and components to Even Hub phone-app work, and picks icons from the 193 bundled official SVGs. |
+| `evenhub-pixel-icons` | "draw an Even Hub icon for a dog" | Draws a new icon in the official pixel style when the bundled set has none that fits. |
 
 `evenhub-pixel-icons` uses the icon set in `evenhub-app-ui`. Install both.
 
@@ -20,9 +20,12 @@ These skills cover the phone app only. For the glasses HUD (Even OS), use
 
 ```bash
 git clone https://github.com/JustinasLa/evenhub-app-ui
+mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R evenhub-app-ui/skills/* ~/.claude/skills/   # Claude Code
 cp -R evenhub-app-ui/skills/* ~/.codex/skills/    # Codex
 ```
+
+To update, delete the two skill folders and copy them again.
 
 ## Requirements
 
@@ -37,4 +40,5 @@ This repo is not affiliated with or endorsed by Even Realities.
 
 ## License
 
-[MIT](LICENSE)
+The skill text and script are [MIT](LICENSE). The design guidelines and icon
+artwork remain © Even Realities.

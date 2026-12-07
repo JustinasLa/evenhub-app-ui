@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
 const SIZE = 16;
 const UNIT = 2;
 const FILL = "#232323";
 
-function usage() {
-  console.error(
-    "usage: node grid2svg.mjs <input.grid> [--output <icon.svg>] [--allow-edge]",
+function usage(stream = process.stderr) {
+  stream.write(
+    "usage: node grid2svg.mjs <input.grid> [--output <icon.svg>] [--allow-edge]\n",
   );
 }
 
@@ -25,7 +26,7 @@ let allowEdge = false;
 for (let index = 0; index < args.length; index++) {
   const argument = args[index];
   if (argument === "--help" || argument === "-h") {
-    usage();
+    usage(process.stdout);
     process.exit(0);
   } else if (argument === "--allow-edge") {
     allowEdge = true;
@@ -55,8 +56,15 @@ try {
   exitWith(`cannot read ${input}: ${error.message}`);
 }
 
-// Accept one initial UTF-8 BOM and terminal newlines. Interior blanks remain invalid.
-const lines = source.replace(/^\uFEFF/, "").replace(/(?:\r?\n)+$/, "").split(/\r?\n/);
+// Accept one initial UTF-8 BOM, trailing whitespace on each row, and trailing
+// blank lines. Interior blank lines remain invalid.
+const lines = source
+  .replace(/^﻿/, "")
+  .split(/\r?\n/)
+  .map((line) => line.trimEnd());
+while (lines.length > 0 && lines[lines.length - 1] === "") {
+  lines.pop();
+}
 
 if (lines.length !== SIZE) {
   exitWith(`grid must have ${SIZE} rows; found ${lines.length}`);
@@ -85,7 +93,10 @@ if (!allowEdge) {
   }
 }
 
-const rects = [];
+// Emit every horizontal run as a subpath of one <path>. Separate shapes
+// anti-alias their shared edges independently, which leaves hairline seams
+// when the 32x32 icon is scaled to its 24x24 display size.
+const runs = [];
 for (let row = 0; row < SIZE; row++) {
   for (let column = 0; column < SIZE; ) {
     if (lines[row][column] !== "#") {
@@ -98,16 +109,16 @@ for (let row = 0; row < SIZE; row++) {
       width++;
     }
 
-    rects.push(
-      `  <rect x="${column * UNIT}" y="${row * UNIT}" width="${width * UNIT}" height="${UNIT}" fill="${FILL}"/>`,
-    );
+    const x = column * UNIT;
+    const y = row * UNIT;
+    runs.push(`M${x} ${y}H${x + width * UNIT}V${y + UNIT}H${x}Z`);
     column += width;
   }
 }
 
 const svg = [
   '<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">',
-  ...rects,
+  `  <path d="${runs.join("")}" fill="${FILL}"/>`,
   "</svg>",
   "",
 ].join("\n");
@@ -120,11 +131,12 @@ if (output) {
     if (outputStat && `${inputStat.dev}:${inputStat.ino}` === `${outputStat.dev}:${outputStat.ino}`) {
       exitWith("output must not overwrite the input grid");
     }
+    mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, svg, "utf8");
   } catch (error) {
     exitWith(`cannot write ${output}: ${error.message}`);
   }
-  console.log(`wrote ${output} (${rects.length} rectangles)`);
+  console.log(`wrote ${output} (${runs.length} runs)`);
 } else {
   process.stdout.write(svg);
 }

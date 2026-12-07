@@ -18,9 +18,10 @@ official assets.
 
 ### 1. Reuse before drawing
 
-Search `../evenhub-app-ui/references/iconography.md` and
-`../evenhub-app-ui/assets/icons/` by name and related concepts. Use an existing
-icon verbatim when its metaphor is close enough.
+Paths in this skill are relative to this skill's directory, not the user's
+project. Search `<skill-dir>/../evenhub-app-ui/references/iconography.md` and
+`<skill-dir>/../evenhub-app-ui/assets/icons/` by name, alias, and related
+concept. Use an existing icon verbatim when its metaphor is close enough.
 
 When no icon fits:
 
@@ -36,7 +37,7 @@ Sketch a 16×16 ASCII grid where each cell becomes a 2×2 px block:
 
 - `#` = filled
 - `.` = empty
-- Keep the outer row and column empty for the standard 2 px padding.
+- Keep all four outer rows and columns empty for the standard 2 px padding.
 - Use one-cell bars and one-cell stair steps as the default visual rhythm.
 - Keep separate elements at least one cell apart.
 - Prefer balanced optical weight over forced geometric symmetry.
@@ -44,21 +45,24 @@ Sketch a 16×16 ASCII grid where each cell becomes a 2×2 px block:
 Break the outer padding only when a closely related official icon does so and
 the metaphor requires the extra span.
 
-Review the grid at its intended 24×24 display size. If a detail is unclear
-there, simplify it rather than adding pixels.
+Review the result at its intended 24×24 display size, for example by
+rendering the SVG at 24 px in a preview. If a detail is unclear there,
+simplify it rather than adding pixels.
 
 ### 3. Generate the SVG
 
-Run the bundled generator by resolving it from this skill directory:
+Save the grid as a file of exactly 16 rows of 16 `#`/`.` characters, with no
+comments, then run the bundled generator:
 
 ```bash
-node "<skill-dir>/scripts/grid2svg.mjs" icon.grid --output "Icon Name.svg"
+node "<skill-dir>/scripts/grid2svg.mjs" "icons/custom/Icon Name.grid"   --output "icons/custom/Icon Name.svg"
 ```
 
-Replace `<skill-dir>` with the installed skill's path.
-
-The generator validates grid dimensions, characters, padding, and empty input.
-For a justified edge-to-edge design, pass `--allow-edge`.
+Replace `<skill-dir>` with the installed skill's path. The generator validates
+grid dimensions, characters, padding, and empty input, ignores trailing
+whitespace, and creates the output directory. It emits one `<path>`, so the
+icon scales to 24×24 without seams. For a justified edge-to-edge design, pass
+`--allow-edge`.
 
 Do not hand-edit generated coordinates. Revise the grid and regenerate so the
 source remains reviewable and every value stays on the 2 px grid.
@@ -68,9 +72,10 @@ source remains reviewable and every value stays on the 2 px grid.
 Show the ASCII grid with the resulting SVG or preview. State which official
 icons informed the design. If the user requests revisions, edit the grid first.
 
-Store new work in the consuming project, normally under `icons/custom/`.
-Never add custom icons to `../evenhub-app-ui/assets/icons/`; that directory is
-the untouched official Figma export.
+Store new work in the consuming project, normally under `icons/custom/`, with
+the `.grid` source beside the `.svg`. Never add custom icons to
+`<skill-dir>/../evenhub-app-ui/assets/icons/`; that directory is the untouched
+official Figma export.
 
 ## Style constraints
 
@@ -78,13 +83,25 @@ the untouched official Figma export.
 - Geometry: axis-aligned 2 px blocks and stepped diagonals.
 - Output: filled geometry only; no `stroke`, curves, arcs, masks, or filters.
 - Coordinates and dimensions: even integers generated from the grid.
-- Color: one fill, `#232323`. Recolor for dark mode at render time.
+- Color: one fill, `#232323` (TC - 1st). The source defines no dark-mode
+  palette. Recolor only as the evenhub-app-ui iconography reference describes,
+  and label any dark-mode value as an assumption.
 - Detail: use the fewest elements that remain recognizable.
 - Filename: Title Case with spaces, for example `Coffee Cup.svg`.
 
-Official Figma exports contain occasional fractional coordinates, clipping
-groups, and a 33 px artboard exception. Treat those as source-export artifacts,
-not patterns for new icons.
+These rules apply to new icons. The official set differs in ways the
+generator does not reproduce:
+
+- Many official icons shift their 2 px units by 1 px so a one-unit stroke can
+  sit on the center line (for example `Cross`, the `Chevron - *` icons, and
+  `Checkmark`). The generator uses an even lattice: center symmetric shapes
+  with two-cell stems, or accept a 1 px offset. When reading an official path,
+  map coordinate `v` to cell `floor(v / 2)`.
+- About 40 official files contain fractional coordinates, many contain
+  clipping groups, and `Status Icons/Selected.svg` has a 33×32 artboard. These
+  are export artifacts.
+- Some official icons add semantic fills (`#FEF991`, `#FF453A`, `#7B7B7B`).
+  New icons stay single-color unless the user asks for a status accent.
 
 ## Delivery checks
 
@@ -98,21 +115,25 @@ Before delivery, verify:
 - geometry stays on the 2 px grid and uses only `#232323`;
 - the file is placed outside the official asset directory.
 
-## Minimal stepped-diagonal example
+## Grid syntax example
+
+This grid is traced from the bundled `Status Icons/Checkmark.svg` to show
+single-cell stair steps. It illustrates the syntax only; reuse the bundled
+icon instead of redrawing it.
 
 ```text
 ................
 ................
 ................
 ................
-............##..
-...........##...
-..........##....
-.........##.....
-..##....##......
-...##..##.......
-....####........
-.....##.........
+............#...
+...........#....
+..........#.....
+.........#......
+..#.....#.......
+...#...#........
+....#.#.........
+.....#..........
 ................
 ................
 ................
