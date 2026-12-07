@@ -96,7 +96,7 @@ official Figma export.
 These rules apply to new icons. The official set differs in ways the
 generator does not reproduce:
 
-- Most official icons (all but 8) shift their 2 px units by 1 px so a one-unit stroke can
+- Most official icons shift their 2 px units by 1 px so a one-unit stroke can
   sit on the center line (for example `Cross`, the `Chevron - *` icons, and
   `Checkmark`). The generator uses an even lattice: center symmetric shapes
   with two-cell stems, or accept a 1 px offset. When reading an official path,
