@@ -8,8 +8,8 @@ agent stops guessing hex values and inventing icons.
 
 | Skill | Say | What it does |
 |---|---|---|
-| `evenhub-app-ui` | "design an Even Hub settings screen" | Applies the official color tokens, type scale, layout rhythm, and components to Even Hub phone-app work, and picks icons from the 193 bundled official SVGs. |
-| `evenhub-pixel-icons` | "draw an Even Hub icon for a dog" | Draws a new icon in the official pixel style when the bundled set has none that fits. |
+| `evenhub-app-ui` | "use evenhub ui" | Applies the official color tokens, type scale, layout rhythm, and components to Even Hub phone-app work, and picks icons from the 193 bundled official SVGs. |
+| `evenhub-pixel-icons` | "evenhub icon style" | Draws a new icon in the official pixel style when the bundled set has none that fits. |
 
 `evenhub-pixel-icons` uses the icon set in `evenhub-app-ui`. Install both.
 

@@ -3,6 +3,7 @@ name: evenhub-pixel-icons
 description: >-
   Create custom pixel-style SVG icons matching the official Even Realities
   Even Hub visual language when the bundled icon set has no suitable metaphor.
+  Trigger this if the user says 'evenhub icon style'.
   Use when asked to design, draw, generate, or refine an icon for an Even Hub
   app, Even Realities G2 companion app, or the Even pixel-icon aesthetic.
   First search the 193 bundled icons in the sibling evenhub-app-ui skill; use

@@ -2,7 +2,8 @@
 name: evenhub-app-ui
 description: >-
   Design, implement, or review mobile companion-app UI using the official Even
-  Hub design system for Even Realities G2. Use for Even Hub, EvenHub, or G2
+  Hub design system for Even Realities G2. Trigger this if the user says
+  'use evenhub ui'. Use for Even Hub, EvenHub, or G2
   phone-app screens, settings, components, colors, typography, spacing, cards,
   toggles, toasts, the tab bar, navigation, or when selecting official Even
   Realities pixel-icon SVGs. Apply only to the phone app, not the 576x288
@@ -84,6 +85,7 @@ Before delivery, verify:
 - every icon path exists in `assets/icons/` or is clearly identified as custom;
 - official icons keep their exported geometry (only the documented `#232323`
   recolor and clipPath handling) and are shown at 24×24 unless a documented
-  alternative applies (16 px inline, or 32/48/64), with toggles at 36×24 and `Selected.svg` at height 24, width auto;
+  alternative applies (16 px inline, or 32/48/64), with toggles at 36×24
+  and `Selected.svg` at height 24, width auto;
 - custom icons are recognizable at 24×24;
 - assumptions, unavailable fonts, and unsupported corner smoothing are stated.
