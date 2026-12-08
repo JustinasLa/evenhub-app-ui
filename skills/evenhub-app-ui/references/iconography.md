@@ -16,9 +16,9 @@ To draw a new icon, use the `evenhub-pixel-icons` skill.
 ## Size
 
 Display icons at 24×24, the official size. The SVG files are 32×32, so set
-`width` and `height` to 24 where they are used. All but 8 official files put
-edges on odd or fractional coordinates, so at 24 px they render slightly soft
-on 1×, 2×, and 3× screens. That is expected: do not resize, nudge geometry, or
+`width` and `height` to 24 where they are used. At 24 px every official icon
+has edges between device pixels on 1× and 3× screens, and all but 8 do on 2×
+screens too, so slight softness is expected: do not resize, nudge geometry, or
 add rendering attributes to sharpen them. If a size other than 24 is needed,
 use 16, 32, 48, or 64 px; never 20 or 28 px.
 
@@ -32,7 +32,8 @@ with `overflow: visible` so swapping it with `Clickbox` does not shift layout.
 No bundled SVG uses `currentColor`; fills are hard-coded. Geometry stays
 verbatim. To recolor, inline the SVG and replace only `fill="#232323"` with
 `currentColor` or a TC token. Do not change other fills. Never recolor the
-toggle assets.
+toggle assets. `Status Icons/Alert.svg` has `opacity="0.9"` on its group; keep
+it.
 
 90 icons wrap their path in a `<clipPath>` that covers the whole 32×32
 artboard. When inlining, drop that wrapper or give its `id` a unique suffix

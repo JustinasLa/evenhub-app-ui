@@ -84,6 +84,6 @@ Before delivery, verify:
 - every icon path exists in `assets/icons/` or is clearly identified as custom;
 - official icons keep their exported geometry (only the documented `#232323`
   recolor and clipPath handling) and are shown at 24×24 unless a documented
-  alternative applies (16 px inline, or 32/48/64), with toggles at 36×24;
+  alternative applies (16 px inline, or 32/48/64), with toggles at 36×24 and `Selected.svg` at height 24, width auto;
 - custom icons are recognizable at 24×24;
 - assumptions, unavailable fonts, and unsupported corner smoothing are stated.

@@ -25,7 +25,8 @@ cp -R evenhub-app-ui/skills/* ~/.claude/skills/   # Claude Code
 cp -R evenhub-app-ui/skills/* ~/.codex/skills/    # Codex
 ```
 
-To update, delete the two skill folders and copy them again.
+To update, run `git -C evenhub-app-ui pull`, delete the two installed skill
+folders, and copy them again.
 
 ## Requirements
 
